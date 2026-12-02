@@ -109,7 +109,7 @@ Complete reference of every operation, grouped by resource. See [the README](./R
 ## Setup
 
 ```dart
-import 'package:scalar/scalar.dart';
+import 'package:scalar_dart/scalar_dart.dart';
 
 final client = ScalarClient.fromEnvironment();
 ```
