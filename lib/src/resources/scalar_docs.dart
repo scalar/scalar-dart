@@ -94,6 +94,7 @@ final class ScalarDocsResource {
     bool? blank,
     ScalarDocCreateProjectParamsGithubRepositoryParam? githubRepository,
     ScalarDocCreateProjectParamsBitbucketRepositoryParam? bitbucketRepository,
+    ScalarDocCreateProjectParamsGitlabRepositoryParam? gitlabRepository,
     RequestOptions? requestOptions,
   }) async {
     final response = await withRawResponse.createProject(
@@ -104,6 +105,7 @@ final class ScalarDocsResource {
       blank: blank,
       githubRepository: githubRepository,
       bitbucketRepository: bitbucketRepository,
+      gitlabRepository: gitlabRepository,
       requestOptions: requestOptions,
     );
     return response.data;
@@ -328,6 +330,7 @@ final class ScalarDocsResourceWithRawResponse {
     bool? blank,
     ScalarDocCreateProjectParamsGithubRepositoryParam? githubRepository,
     ScalarDocCreateProjectParamsBitbucketRepositoryParam? bitbucketRepository,
+    ScalarDocCreateProjectParamsGitlabRepositoryParam? gitlabRepository,
     RequestOptions? requestOptions,
   }) {
     return _client.send(
@@ -344,6 +347,8 @@ final class ScalarDocsResourceWithRawResponse {
             'githubRepository': githubRepository.toJson(),
           if (bitbucketRepository != null)
             'bitbucketRepository': bitbucketRepository.toJson(),
+          if (gitlabRepository != null)
+            'gitlabRepository': gitlabRepository.toJson(),
         }),
         options: requestOptions,
       ),

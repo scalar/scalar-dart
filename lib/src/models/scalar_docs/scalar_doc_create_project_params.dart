@@ -12,8 +12,10 @@ extension type const ScalarDocCreateProjectParamsProvider(String value) {
 
   static const bitbucket = ScalarDocCreateProjectParamsProvider('bitbucket');
 
+  static const gitlab = ScalarDocCreateProjectParamsProvider('gitlab');
+
   /// Every value this version of the SDK knows about.
-  static const values = [forgejo, github, bitbucket];
+  static const values = [forgejo, github, bitbucket, gitlab];
 
   /// Whether this is one of [values].
   bool get isKnown => values.contains(this);
@@ -195,4 +197,70 @@ final class ScalarDocCreateProjectParamsBitbucketRepository {
   String toString() =>
       'ScalarDocCreateProjectParamsBitbucketRepository('
       'workspaceUuid: $_workspaceUuid, repoUuid: $_repoUuid)';
+}
+
+final class ScalarDocCreateProjectParamsGitlabRepository {
+  /// Creates [ScalarDocCreateProjectParamsGitlabRepository] from its fields.
+  const ScalarDocCreateProjectParamsGitlabRepository({
+    required int id,
+    this.additionalProperties = const {},
+  }) : _id = id;
+
+  const ScalarDocCreateProjectParamsGitlabRepository._unchecked({
+    required int? id,
+    this.additionalProperties = const {},
+  }) : _id = id;
+
+  /// Decodes [ScalarDocCreateProjectParamsGitlabRepository] from JSON.
+  factory ScalarDocCreateProjectParamsGitlabRepository.fromJson(
+    Map<String, Object?> json,
+  ) => ScalarDocCreateProjectParamsGitlabRepository._unchecked(
+    id: json['id'] as int?,
+    additionalProperties: unknownProperties(json, _properties),
+  );
+
+  static const _properties = {'id'};
+
+  /// Throws [ApiResponseValidationException] when read on a value decoded from
+  /// JSON that did not carry it.
+  int get id =>
+      _id ??
+      (throw ApiResponseValidationException(
+        'ScalarDocCreateProjectParamsGitlabRepository.id is not set: the JSON this value was decoded from had no `id`.',
+        body: toJson(),
+      ));
+
+  final int? _id;
+
+  /// Properties this version of the SDK does not model, kept so they are
+  /// sent back unchanged.
+  final Map<String, Object?> additionalProperties;
+
+  /// Encodes this [ScalarDocCreateProjectParamsGitlabRepository] as JSON.
+  Map<String, Object?> toJson() => {
+    ...additionalProperties,
+    if (_id != null) 'id': _id,
+  };
+
+  /// Returns a copy with the given fields replaced.
+  ScalarDocCreateProjectParamsGitlabRepository copyWith({
+    int? id,
+    Map<String, Object?>? additionalProperties,
+  }) => ScalarDocCreateProjectParamsGitlabRepository._unchecked(
+    id: id ?? _id,
+    additionalProperties: additionalProperties ?? this.additionalProperties,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ScalarDocCreateProjectParamsGitlabRepository &&
+          _id == other._id &&
+          deepEquals(additionalProperties, other.additionalProperties);
+
+  @override
+  int get hashCode => Object.hash(_id, deepHash(additionalProperties));
+
+  @override
+  String toString() => 'ScalarDocCreateProjectParamsGitlabRepository(id: $_id)';
 }
