@@ -127,3 +127,53 @@ final class ScalarDocCreateProjectParamsBitbucketRepositoryParam {
       'ScalarDocCreateProjectParamsBitbucketRepositoryParam('
       'workspaceUuid: $workspaceUuid, repoUuid: $repoUuid)';
 }
+
+final class ScalarDocCreateProjectParamsGitlabRepositoryParam {
+  /// Creates [ScalarDocCreateProjectParamsGitlabRepositoryParam] from its fields.
+  const ScalarDocCreateProjectParamsGitlabRepositoryParam({
+    required this.id,
+    this.additionalProperties = const {},
+  });
+
+  /// Decodes [ScalarDocCreateProjectParamsGitlabRepositoryParam] from JSON.
+  factory ScalarDocCreateProjectParamsGitlabRepositoryParam.fromJson(
+    Map<String, Object?> json,
+  ) => ScalarDocCreateProjectParamsGitlabRepositoryParam(
+    id: json['id'] as int,
+    additionalProperties: unknownProperties(json, _properties),
+  );
+
+  static const _properties = {'id'};
+
+  final int id;
+
+  /// Properties this version of the SDK does not model, kept so they are
+  /// sent back unchanged.
+  final Map<String, Object?> additionalProperties;
+
+  /// Encodes this [ScalarDocCreateProjectParamsGitlabRepositoryParam] as JSON.
+  Map<String, Object?> toJson() => {...additionalProperties, 'id': id};
+
+  /// Returns a copy with the given fields replaced.
+  ScalarDocCreateProjectParamsGitlabRepositoryParam copyWith({
+    int? id,
+    Map<String, Object?>? additionalProperties,
+  }) => ScalarDocCreateProjectParamsGitlabRepositoryParam(
+    id: id ?? this.id,
+    additionalProperties: additionalProperties ?? this.additionalProperties,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ScalarDocCreateProjectParamsGitlabRepositoryParam &&
+          id == other.id &&
+          deepEquals(additionalProperties, other.additionalProperties);
+
+  @override
+  int get hashCode => Object.hash(id, deepHash(additionalProperties));
+
+  @override
+  String toString() =>
+      'ScalarDocCreateProjectParamsGitlabRepositoryParam(id: $id)';
+}
