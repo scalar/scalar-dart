@@ -29,6 +29,7 @@ final class GithubProject {
     required Slug slug,
     required String publishStatus,
     required String publishMessage,
+    this.privacyRevision,
     this.userInfoHookSecretUid,
     this.typesenseId,
     this.repository,
@@ -67,6 +68,7 @@ final class GithubProject {
     required Slug? slug,
     required String? publishStatus,
     required String? publishMessage,
+    this.privacyRevision,
     this.userInfoHookSecretUid,
     this.typesenseId,
     this.repository,
@@ -98,6 +100,7 @@ final class GithubProject {
             : ActiveDeployment.fromJson(
                 json['activeDeployment'] as Map<String, Object?>,
               ),
+        privacyRevision: json['privacyRevision'] as String?,
         lastPublished: json['lastPublished'] as int?,
         lastPublishedUid: json['lastPublishedUid'] as String?,
         loginPortalUid: json['loginPortalUid'] as String?,
@@ -127,6 +130,7 @@ final class GithubProject {
     'updatedAt',
     'name',
     'activeDeployment',
+    'privacyRevision',
     'lastPublished',
     'lastPublishedUid',
     'loginPortalUid',
@@ -190,6 +194,8 @@ final class GithubProject {
   final String? _name;
 
   final ActiveDeployment? activeDeployment;
+
+  final String? privacyRevision;
 
   final Timestamp? lastPublished;
 
@@ -328,6 +334,7 @@ final class GithubProject {
       'activeDeployment': value.toJson()
     else
       'activeDeployment': null,
+    if (privacyRevision != null) 'privacyRevision': privacyRevision,
     'lastPublished': lastPublished,
     'lastPublishedUid': lastPublishedUid,
     if (_loginPortalUid != null) 'loginPortalUid': _loginPortalUid,
@@ -358,6 +365,7 @@ final class GithubProject {
     Timestamp? updatedAt,
     String? name,
     ActiveDeployment? activeDeployment,
+    String? privacyRevision,
     Timestamp? lastPublished,
     String? lastPublishedUid,
     String? loginPortalUid,
@@ -381,6 +389,7 @@ final class GithubProject {
     updatedAt: updatedAt ?? _updatedAt,
     name: name ?? _name,
     activeDeployment: activeDeployment ?? this.activeDeployment,
+    privacyRevision: privacyRevision ?? this.privacyRevision,
     lastPublished: lastPublished ?? this.lastPublished,
     lastPublishedUid: lastPublishedUid ?? this.lastPublishedUid,
     loginPortalUid: loginPortalUid ?? _loginPortalUid,
@@ -409,6 +418,7 @@ final class GithubProject {
           _updatedAt == other._updatedAt &&
           _name == other._name &&
           activeDeployment == other.activeDeployment &&
+          privacyRevision == other.privacyRevision &&
           lastPublished == other.lastPublished &&
           lastPublishedUid == other.lastPublishedUid &&
           _loginPortalUid == other._loginPortalUid &&
@@ -434,6 +444,7 @@ final class GithubProject {
     _updatedAt,
     _name,
     activeDeployment,
+    privacyRevision,
     lastPublished,
     lastPublishedUid,
     _loginPortalUid,
@@ -458,6 +469,7 @@ final class GithubProject {
       'GithubProject(uid: $_uid, createdAt: $_createdAt, '
       'updatedAt: $_updatedAt, name: $_name, '
       'activeDeployment: $activeDeployment, '
+      'privacyRevision: $privacyRevision, '
       'lastPublished: $lastPublished, '
       'lastPublishedUid: $lastPublishedUid, '
       'loginPortalUid: $_loginPortalUid, '
