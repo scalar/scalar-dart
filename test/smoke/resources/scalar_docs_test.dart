@@ -107,6 +107,9 @@ void main() {
               workspaceUuid: '{12345678-1234-4234-8234-123456789abc}',
               repoUuid: '{abcdef01-1234-4234-8234-123456789abc}',
             ),
+        gitlabRepository: ScalarDocCreateProjectParamsGitlabRepositoryParam(
+          id: 278964,
+        ),
       );
     },
   );
