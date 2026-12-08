@@ -32,6 +32,7 @@ final class GithubProject {
     this.privacyRevision,
     this.userInfoHookSecretUid,
     this.typesenseId,
+    this.signInExpirySeconds,
     this.repository,
     this.additionalProperties = const {},
   }) : _uid = uid,
@@ -71,6 +72,7 @@ final class GithubProject {
     this.privacyRevision,
     this.userInfoHookSecretUid,
     this.typesenseId,
+    this.signInExpirySeconds,
     this.repository,
     this.additionalProperties = const {},
   }) : _uid = uid,
@@ -113,6 +115,7 @@ final class GithubProject {
         analyticsEnabled: json['analyticsEnabled'] as bool?,
         chatInsightsEnabled: json['chatInsightsEnabled'] as bool?,
         accessGroups: json['accessGroups'],
+        signInExpirySeconds: json['signInExpirySeconds'] as int?,
         slug: json['slug'] as String?,
         publishStatus: json['publishStatus'] as String?,
         publishMessage: json['publishMessage'] as String?,
@@ -143,6 +146,7 @@ final class GithubProject {
     'analyticsEnabled',
     'chatInsightsEnabled',
     'accessGroups',
+    'signInExpirySeconds',
     'slug',
     'publishStatus',
     'publishMessage',
@@ -284,6 +288,8 @@ final class GithubProject {
 
   final Object? accessGroups;
 
+  final int? signInExpirySeconds;
+
   /// Throws [ApiResponseValidationException] when read on a value decoded from
   /// JSON that did not carry it.
   Slug get slug =>
@@ -349,6 +355,7 @@ final class GithubProject {
     if (_chatInsightsEnabled != null)
       'chatInsightsEnabled': _chatInsightsEnabled,
     'accessGroups': accessGroups,
+    if (signInExpirySeconds != null) 'signInExpirySeconds': signInExpirySeconds,
     if (_slug != null) 'slug': _slug,
     if (_publishStatus != null) 'publishStatus': _publishStatus,
     if (_publishMessage != null) 'publishMessage': _publishMessage,
@@ -378,6 +385,7 @@ final class GithubProject {
     bool? analyticsEnabled,
     bool? chatInsightsEnabled,
     Object? accessGroups,
+    int? signInExpirySeconds,
     Slug? slug,
     String? publishStatus,
     String? publishMessage,
@@ -402,6 +410,7 @@ final class GithubProject {
     analyticsEnabled: analyticsEnabled ?? _analyticsEnabled,
     chatInsightsEnabled: chatInsightsEnabled ?? _chatInsightsEnabled,
     accessGroups: accessGroups ?? this.accessGroups,
+    signInExpirySeconds: signInExpirySeconds ?? this.signInExpirySeconds,
     slug: slug ?? _slug,
     publishStatus: publishStatus ?? _publishStatus,
     publishMessage: publishMessage ?? _publishMessage,
@@ -431,6 +440,7 @@ final class GithubProject {
           _analyticsEnabled == other._analyticsEnabled &&
           _chatInsightsEnabled == other._chatInsightsEnabled &&
           deepEquals(accessGroups, other.accessGroups) &&
+          signInExpirySeconds == other.signInExpirySeconds &&
           _slug == other._slug &&
           _publishStatus == other._publishStatus &&
           _publishMessage == other._publishMessage &&
@@ -457,6 +467,7 @@ final class GithubProject {
     _analyticsEnabled,
     _chatInsightsEnabled,
     deepHash(accessGroups),
+    signInExpirySeconds,
     _slug,
     _publishStatus,
     _publishMessage,
@@ -479,7 +490,8 @@ final class GithubProject {
       'isPrivate: $_isPrivate, agentEnabled: $_agentEnabled, '
       'analyticsEnabled: $_analyticsEnabled, '
       'chatInsightsEnabled: $_chatInsightsEnabled, '
-      'accessGroups: $accessGroups, slug: $_slug, '
+      'accessGroups: $accessGroups, '
+      'signInExpirySeconds: $signInExpirySeconds, slug: $_slug, '
       'publishStatus: $_publishStatus, '
       'publishMessage: $_publishMessage, repository: $repository)';
 }
