@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.4.0](https://github.com/scalar/scalar-dart/compare/v0.3.0...v0.4.0) (2026-12-10)
+
+
+### Features
+
+* **api:** add fields `GithubProject.signInExpirySeconds` ([c780459](https://github.com/scalar/scalar-dart/commit/c780459d5a67f0a397a9fab456f5e380f9209efa))
+* **api:** update SDK surface (2 changes) ([90cf4df](https://github.com/scalar/scalar-dart/commit/90cf4dfcf61fc1a51c76cf79738576b2119c9b4a))
+* **api:** update SDK surface (5 changes) ([b196f08](https://github.com/scalar/scalar-dart/commit/b196f082edd10fc1008897f4d261f15f529bb59c))
+
+
+### Chores
+
+* **api:** update generated SDK content ([b26155f](https://github.com/scalar/scalar-dart/commit/b26155fae28aae622a9a7a2219ddf01fc0222e47))
+* **api:** update generated SDK content ([9d72d86](https://github.com/scalar/scalar-dart/commit/9d72d86407c8b81a55a2a6d8b31b3b2dba6e4998))
+
 ## [0.3.0](https://github.com/scalar/scalar-dart/compare/v0.2.0...v0.3.0) (2026-12-02)
 
 
