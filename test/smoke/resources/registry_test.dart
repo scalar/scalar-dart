@@ -178,6 +178,7 @@ void main() {
         document:
             '{"openapi":"3.1.0","info":{"title":"Acme API","version":"1.2.0"},"paths":{}}',
         force: false,
+        isCurrent: true,
       );
     },
   );

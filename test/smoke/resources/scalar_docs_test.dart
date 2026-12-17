@@ -71,7 +71,10 @@ void main() {
     path: '/v1/docs',
     name: 'listProjects: required and optional params',
     (client) async {
-      await client.scalarDocs.listProjects(limit: 20);
+      await client.scalarDocs.listProjects(
+        cursor: 'UakgbKJ5m9gl0JDMbcJqL',
+        limit: 20,
+      );
     },
   );
   smokeCase(
@@ -180,6 +183,7 @@ void main() {
         commitSha: ScalarDocPublishProjectParamsCommitSha.string2(
           '0123456789abcdef0123456789abcdef01234567',
         ),
+        uploadUid: 'x',
         preview: false,
         configPath: 'scalar.config.json',
       );

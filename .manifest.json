@@ -1,9 +1,9 @@
 {
   "document": {
-    "version": "0.6.0",
-    "versionHash": "6a9de7c1cfcb7cb4a13bff412322a21f8e8c1b33a3e682587ea8c50d8371335a"
+    "version": "0.7.0",
+    "versionHash": "1344aafc5582c50c78a401b96fdda96e1c708906a6a2d73540bdf746e8afdf28"
   },
   "build": {
-    "hash": "1f24a50753b8a9b18fc99d6c326f6ba4e1aecd7eee4c05df7a527c4389032530"
+    "hash": "a154145a6bc60a1dae6b5c49fc150e36a761bdf8958358999870981e3c3970ed"
   }
 }

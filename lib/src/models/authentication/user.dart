@@ -4,6 +4,7 @@ import '../../core/exceptions.dart';
 import '../../core/json.dart';
 import '../nanoid.dart';
 import '../teams/invites/email.dart';
+import '../teams/invites/role.dart';
 import '../timestamp.dart';
 import 'team_summary.dart';
 
@@ -14,34 +15,40 @@ final class User {
     required Timestamp createdAt,
     required Timestamp updatedAt,
     required Email email,
-    required this.activeTeamId,
     required bool hasGithub,
     required List<TeamSummary> teams,
+    required this.activeTeamId,
+    required Nanoid teamUid,
     this.theme,
+    this.role,
     this.additionalProperties = const {},
   }) : _uid = uid,
        _createdAt = createdAt,
        _updatedAt = updatedAt,
        _email = email,
        _hasGithub = hasGithub,
-       _teams = teams;
+       _teams = teams,
+       _teamUid = teamUid;
 
   const User._unchecked({
     required Nanoid? uid,
     required Timestamp? createdAt,
     required Timestamp? updatedAt,
     required Email? email,
-    required this.activeTeamId,
     required bool? hasGithub,
     required List<TeamSummary>? teams,
+    required this.activeTeamId,
+    required Nanoid? teamUid,
     this.theme,
+    this.role,
     this.additionalProperties = const {},
   }) : _uid = uid,
        _createdAt = createdAt,
        _updatedAt = updatedAt,
        _email = email,
        _hasGithub = hasGithub,
-       _teams = teams;
+       _teams = teams,
+       _teamUid = teamUid;
 
   /// Decodes [User] from JSON.
   factory User.fromJson(Map<String, Object?> json) => User._unchecked(
@@ -50,7 +57,6 @@ final class User {
     updatedAt: json['updatedAt'] as int?,
     email: json['email'] as String?,
     theme: json['theme'] as String?,
-    activeTeamId: json['activeTeamId'] as String?,
     hasGithub: json['hasGithub'] as bool?,
     teams: json['teams'] == null
         ? null
@@ -58,6 +64,9 @@ final class User {
             for (final item in json['teams'] as List)
               TeamSummary.fromJson(item as Map<String, Object?>),
           ]),
+    activeTeamId: json['activeTeamId'] as String?,
+    teamUid: json['teamUid'] as String?,
+    role: json['role'] == null ? null : Role(json['role'] as String),
     additionalProperties: unknownProperties(json, _properties),
   );
 
@@ -67,9 +76,11 @@ final class User {
     'updatedAt',
     'email',
     'theme',
-    'activeTeamId',
     'hasGithub',
     'teams',
+    'activeTeamId',
+    'teamUid',
+    'role',
   };
 
   /// Throws [ApiResponseValidationException] when read on a value decoded from
@@ -118,8 +129,6 @@ final class User {
 
   final String? theme;
 
-  final String? activeTeamId;
-
   /// Throws [ApiResponseValidationException] when read on a value decoded from
   /// JSON that did not carry it.
   bool get hasGithub =>
@@ -142,6 +151,25 @@ final class User {
 
   final List<TeamSummary>? _teams;
 
+  /// The team a new sign-in by the user starts in. It can differ from `teamUid`, the team this token acts in.
+  final String? activeTeamId;
+
+  /// The team this token acts in.
+  ///
+  /// Throws [ApiResponseValidationException] when read on a value decoded from
+  /// JSON that did not carry it.
+  Nanoid get teamUid =>
+      _teamUid ??
+      (throw ApiResponseValidationException(
+        'User.teamUid is not set: the JSON this value was decoded from had no `teamUid`.',
+        body: toJson(),
+      ));
+
+  final Nanoid? _teamUid;
+
+  /// The role this token acts with in `teamUid`: the role of the member, lowered to what the scopes of the token allow.
+  final Role? role;
+
   /// Properties this version of the SDK does not model, kept so they are
   /// sent back unchanged.
   final Map<String, Object?> additionalProperties;
@@ -154,10 +182,12 @@ final class User {
     if (_updatedAt != null) 'updatedAt': _updatedAt,
     if (_email != null) 'email': _email,
     if (theme != null) 'theme': theme,
-    'activeTeamId': activeTeamId,
     if (_hasGithub != null) 'hasGithub': _hasGithub,
     if (_teams case final value?)
       'teams': [for (final item in value) item.toJson()],
+    'activeTeamId': activeTeamId,
+    if (_teamUid != null) 'teamUid': _teamUid,
+    if (role case final value?) 'role': value.value,
   };
 
   /// Returns a copy with the given fields replaced.
@@ -170,9 +200,11 @@ final class User {
     Timestamp? updatedAt,
     Email? email,
     String? theme,
-    String? activeTeamId,
     bool? hasGithub,
     List<TeamSummary>? teams,
+    String? activeTeamId,
+    Nanoid? teamUid,
+    Role? role,
     Map<String, Object?>? additionalProperties,
   }) => User._unchecked(
     uid: uid ?? _uid,
@@ -180,9 +212,11 @@ final class User {
     updatedAt: updatedAt ?? _updatedAt,
     email: email ?? _email,
     theme: theme ?? this.theme,
-    activeTeamId: activeTeamId ?? this.activeTeamId,
     hasGithub: hasGithub ?? _hasGithub,
     teams: teams ?? _teams,
+    activeTeamId: activeTeamId ?? this.activeTeamId,
+    teamUid: teamUid ?? _teamUid,
+    role: role ?? this.role,
     additionalProperties: additionalProperties ?? this.additionalProperties,
   );
 
@@ -195,9 +229,11 @@ final class User {
           _updatedAt == other._updatedAt &&
           _email == other._email &&
           theme == other.theme &&
-          activeTeamId == other.activeTeamId &&
           _hasGithub == other._hasGithub &&
           deepEquals(_teams, other._teams) &&
+          activeTeamId == other.activeTeamId &&
+          _teamUid == other._teamUid &&
+          role == other.role &&
           deepEquals(additionalProperties, other.additionalProperties);
 
   @override
@@ -207,9 +243,11 @@ final class User {
     _updatedAt,
     _email,
     theme,
-    activeTeamId,
     _hasGithub,
     deepHash(_teams),
+    activeTeamId,
+    _teamUid,
+    role,
     deepHash(additionalProperties),
   );
 
@@ -217,6 +255,6 @@ final class User {
   String toString() =>
       'User(uid: $_uid, createdAt: $_createdAt, '
       'updatedAt: $_updatedAt, email: $_email, theme: $theme, '
-      'activeTeamId: $activeTeamId, hasGithub: $_hasGithub, '
-      'teams: $_teams)';
+      'hasGithub: $_hasGithub, teams: $_teams, '
+      'activeTeamId: $activeTeamId, teamUid: $_teamUid, role: $role)';
 }
