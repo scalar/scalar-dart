@@ -73,12 +73,14 @@ final class ScalarDocsResource {
     return response.data;
   }
 
-  /// List every docs project on the team.
+  /// List the docs projects on the team, a page of 50 at a time unless `limit` says otherwise: send the `nextCursor` of a page as `cursor` to get the next one.
   Future<ScalarDocListProjectsResponse> listProjects({
+    String? cursor,
     int? limit,
     RequestOptions? requestOptions,
   }) async {
     final response = await withRawResponse.listProjects(
+      cursor: cursor,
       limit: limit,
       requestOptions: requestOptions,
     );
@@ -161,10 +163,11 @@ final class ScalarDocsResource {
     return response.data;
   }
 
-  /// Start a build and deploy. The returned `publishUid` identifies the publish record.
+  /// Start a build and deploy of the tracked branch, of `commitSha`, or of the archive uploaded as `uploadUid`. The returned `publishUid` identifies the publish record.
   Future<ScalarDocPublishProjectResponse> publishProject(
     String slug, {
     ScalarDocPublishProjectParamsCommitSha? commitSha,
+    String? uploadUid,
     bool? preview,
     String? configPath,
     RequestOptions? requestOptions,
@@ -172,6 +175,7 @@ final class ScalarDocsResource {
     final response = await withRawResponse.publishProject(
       slug,
       commitSha: commitSha,
+      uploadUid: uploadUid,
       preview: preview,
       configPath: configPath,
       requestOptions: requestOptions,
@@ -306,6 +310,7 @@ final class ScalarDocsResourceWithRawResponse {
 
   /// List all docs projects. See [ScalarDocsResource.listProjects].
   Future<ApiResponse<ScalarDocListProjectsResponse>> listProjects({
+    String? cursor,
     int? limit,
     RequestOptions? requestOptions,
   }) {
@@ -313,7 +318,10 @@ final class ScalarDocsResourceWithRawResponse {
       ApiRequest(
         'GET',
         '/v1/docs',
-        query: {if (limit != null) 'limit': limit},
+        query: {
+          if (cursor != null) 'cursor': cursor,
+          if (limit != null) 'limit': limit,
+        },
         options: requestOptions,
       ),
       (json) =>
@@ -417,6 +425,7 @@ final class ScalarDocsResourceWithRawResponse {
   Future<ApiResponse<ScalarDocPublishProjectResponse>> publishProject(
     String slug, {
     ScalarDocPublishProjectParamsCommitSha? commitSha,
+    String? uploadUid,
     bool? preview,
     String? configPath,
     RequestOptions? requestOptions,
@@ -427,6 +436,7 @@ final class ScalarDocsResourceWithRawResponse {
         '/v1/docs/${pathParam(slug)}/publish',
         body: JsonBody({
           if (commitSha != null) 'commitSha': commitSha.toJson(),
+          if (uploadUid != null) 'uploadUid': uploadUid,
           if (preview != null) 'preview': preview,
           if (configPath != null) 'configPath': configPath,
         }),

@@ -29,7 +29,7 @@ final class AuthenticationResource {
     return response.data;
   }
 
-  /// Get the authenticated user, including their available teams and theme.
+  /// Get the authenticated user, including their available teams and theme, and the team and role this token acts with.
   Future<User> listCurrentUser({RequestOptions? requestOptions}) async {
     final response = await withRawResponse.listCurrentUser(
       requestOptions: requestOptions,

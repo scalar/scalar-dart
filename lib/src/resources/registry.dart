@@ -180,6 +180,7 @@ final class RegistryResource {
     required Version version,
     required String document,
     bool? force,
+    bool? isCurrent,
     RequestOptions? requestOptions,
   }) async {
     final response = await withRawResponse.createApiDocumentVersion(
@@ -188,6 +189,7 @@ final class RegistryResource {
       version: version,
       document: document,
       force: force,
+      isCurrent: isCurrent,
       requestOptions: requestOptions,
     );
     return response.data;
@@ -425,6 +427,7 @@ final class RegistryResourceWithRawResponse {
     required Version version,
     required String document,
     bool? force,
+    bool? isCurrent,
     RequestOptions? requestOptions,
   }) {
     return _client.send(
@@ -435,6 +438,7 @@ final class RegistryResourceWithRawResponse {
           'version': version,
           'document': document,
           if (force != null) 'force': force,
+          if (isCurrent != null) 'isCurrent': isCurrent,
         }),
         options: requestOptions,
       ),
