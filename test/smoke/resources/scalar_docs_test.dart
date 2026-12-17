@@ -71,7 +71,10 @@ void main() {
     path: '/v1/docs',
     name: 'listProjects: required and optional params',
     (client) async {
-      await client.scalarDocs.listProjects(limit: 20);
+      await client.scalarDocs.listProjects(
+        cursor: 'UakgbKJ5m9gl0JDMbcJqL',
+        limit: 20,
+      );
     },
   );
   smokeCase(
@@ -107,6 +110,9 @@ void main() {
               workspaceUuid: '{12345678-1234-4234-8234-123456789abc}',
               repoUuid: '{abcdef01-1234-4234-8234-123456789abc}',
             ),
+        gitlabRepository: ScalarDocCreateProjectParamsGitlabRepositoryParam(
+          id: 278964,
+        ),
       );
     },
   );
@@ -177,6 +183,7 @@ void main() {
         commitSha: ScalarDocPublishProjectParamsCommitSha.string2(
           '0123456789abcdef0123456789abcdef01234567',
         ),
+        uploadUid: 'x',
         preview: false,
         configPath: 'scalar.config.json',
       );
