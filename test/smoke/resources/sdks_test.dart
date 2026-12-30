@@ -24,7 +24,12 @@ void main() {
     path: '/v1/sdks',
     name: 'list: required and optional params',
     (client) async {
-      await client.sdks.list(limit: 20);
+      await client.sdks.list(
+        cursor: 'UakgbKJ5m9gl0JDMbcJqL',
+        namespace: 'acme',
+        slug: 'acme-api',
+        limit: 20,
+      );
     },
   );
   smokeCase(
@@ -116,6 +121,7 @@ void main() {
         version: '1.2.0',
         customCodeRef: 'scalar-next',
         languages: [SdkBuildParamsLanguage.typescript],
+        config: '{"targets":{"typescript":{"packageName":"@acme/sdk"}}}',
       );
     },
   );

@@ -9,6 +9,7 @@ final class SdkListResponse {
   const SdkListResponse({
     required List<Sdk> data,
     required bool hasMore,
+    required this.nextCursor,
     this.additionalProperties = const {},
   }) : _data = data,
        _hasMore = hasMore;
@@ -16,6 +17,7 @@ final class SdkListResponse {
   const SdkListResponse._unchecked({
     required List<Sdk>? data,
     required bool? hasMore,
+    required this.nextCursor,
     this.additionalProperties = const {},
   }) : _data = data,
        _hasMore = hasMore;
@@ -30,10 +32,11 @@ final class SdkListResponse {
                   Sdk.fromJson(item as Map<String, Object?>),
               ]),
         hasMore: json['hasMore'] as bool?,
+        nextCursor: json['nextCursor'] as String?,
         additionalProperties: unknownProperties(json, _properties),
       );
 
-  static const _properties = {'data', 'hasMore'};
+  static const _properties = {'data', 'hasMore', 'nextCursor'};
 
   /// Throws [ApiResponseValidationException] when read on a value decoded from
   /// JSON that did not carry it.
@@ -57,6 +60,9 @@ final class SdkListResponse {
 
   final bool? _hasMore;
 
+  /// Send as `cursor` to get the next page. Null when this is the last page.
+  final String? nextCursor;
+
   /// Properties this version of the SDK does not model, kept so they are
   /// sent back unchanged.
   final Map<String, Object?> additionalProperties;
@@ -67,16 +73,22 @@ final class SdkListResponse {
     if (_data case final value?)
       'data': [for (final item in value) item.toJson()],
     if (_hasMore != null) 'hasMore': _hasMore,
+    'nextCursor': nextCursor,
   };
 
   /// Returns a copy with the given fields replaced.
+  ///
+  /// A `null` argument keeps the current value, so a nullable field cannot be
+  /// cleared here: construct a new instance to clear one.
   SdkListResponse copyWith({
     List<Sdk>? data,
     bool? hasMore,
+    String? nextCursor,
     Map<String, Object?>? additionalProperties,
   }) => SdkListResponse._unchecked(
     data: data ?? _data,
     hasMore: hasMore ?? _hasMore,
+    nextCursor: nextCursor ?? this.nextCursor,
     additionalProperties: additionalProperties ?? this.additionalProperties,
   );
 
@@ -86,12 +98,19 @@ final class SdkListResponse {
       other is SdkListResponse &&
           deepEquals(_data, other._data) &&
           _hasMore == other._hasMore &&
+          nextCursor == other.nextCursor &&
           deepEquals(additionalProperties, other.additionalProperties);
 
   @override
-  int get hashCode =>
-      Object.hash(deepHash(_data), _hasMore, deepHash(additionalProperties));
+  int get hashCode => Object.hash(
+    deepHash(_data),
+    _hasMore,
+    nextCursor,
+    deepHash(additionalProperties),
+  );
 
   @override
-  String toString() => 'SdkListResponse(data: $_data, hasMore: $_hasMore)';
+  String toString() =>
+      'SdkListResponse(data: $_data, hasMore: $_hasMore, '
+      'nextCursor: $nextCursor)';
 }

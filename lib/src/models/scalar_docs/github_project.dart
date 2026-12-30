@@ -29,8 +29,10 @@ final class GithubProject {
     required Slug slug,
     required String publishStatus,
     required String publishMessage,
+    this.privacyRevision,
     this.userInfoHookSecretUid,
     this.typesenseId,
+    this.signInExpirySeconds,
     this.repository,
     this.additionalProperties = const {},
   }) : _uid = uid,
@@ -67,8 +69,10 @@ final class GithubProject {
     required Slug? slug,
     required String? publishStatus,
     required String? publishMessage,
+    this.privacyRevision,
     this.userInfoHookSecretUid,
     this.typesenseId,
+    this.signInExpirySeconds,
     this.repository,
     this.additionalProperties = const {},
   }) : _uid = uid,
@@ -98,6 +102,7 @@ final class GithubProject {
             : ActiveDeployment.fromJson(
                 json['activeDeployment'] as Map<String, Object?>,
               ),
+        privacyRevision: json['privacyRevision'] as String?,
         lastPublished: json['lastPublished'] as int?,
         lastPublishedUid: json['lastPublishedUid'] as String?,
         loginPortalUid: json['loginPortalUid'] as String?,
@@ -110,6 +115,7 @@ final class GithubProject {
         analyticsEnabled: json['analyticsEnabled'] as bool?,
         chatInsightsEnabled: json['chatInsightsEnabled'] as bool?,
         accessGroups: json['accessGroups'],
+        signInExpirySeconds: json['signInExpirySeconds'] as int?,
         slug: json['slug'] as String?,
         publishStatus: json['publishStatus'] as String?,
         publishMessage: json['publishMessage'] as String?,
@@ -127,6 +133,7 @@ final class GithubProject {
     'updatedAt',
     'name',
     'activeDeployment',
+    'privacyRevision',
     'lastPublished',
     'lastPublishedUid',
     'loginPortalUid',
@@ -139,6 +146,7 @@ final class GithubProject {
     'analyticsEnabled',
     'chatInsightsEnabled',
     'accessGroups',
+    'signInExpirySeconds',
     'slug',
     'publishStatus',
     'publishMessage',
@@ -190,6 +198,8 @@ final class GithubProject {
   final String? _name;
 
   final ActiveDeployment? activeDeployment;
+
+  final String? privacyRevision;
 
   final Timestamp? lastPublished;
 
@@ -278,6 +288,8 @@ final class GithubProject {
 
   final Object? accessGroups;
 
+  final int? signInExpirySeconds;
+
   /// Throws [ApiResponseValidationException] when read on a value decoded from
   /// JSON that did not carry it.
   Slug get slug =>
@@ -328,6 +340,7 @@ final class GithubProject {
       'activeDeployment': value.toJson()
     else
       'activeDeployment': null,
+    if (privacyRevision != null) 'privacyRevision': privacyRevision,
     'lastPublished': lastPublished,
     'lastPublishedUid': lastPublishedUid,
     if (_loginPortalUid != null) 'loginPortalUid': _loginPortalUid,
@@ -342,6 +355,7 @@ final class GithubProject {
     if (_chatInsightsEnabled != null)
       'chatInsightsEnabled': _chatInsightsEnabled,
     'accessGroups': accessGroups,
+    if (signInExpirySeconds != null) 'signInExpirySeconds': signInExpirySeconds,
     if (_slug != null) 'slug': _slug,
     if (_publishStatus != null) 'publishStatus': _publishStatus,
     if (_publishMessage != null) 'publishMessage': _publishMessage,
@@ -358,6 +372,7 @@ final class GithubProject {
     Timestamp? updatedAt,
     String? name,
     ActiveDeployment? activeDeployment,
+    String? privacyRevision,
     Timestamp? lastPublished,
     String? lastPublishedUid,
     String? loginPortalUid,
@@ -370,6 +385,7 @@ final class GithubProject {
     bool? analyticsEnabled,
     bool? chatInsightsEnabled,
     Object? accessGroups,
+    int? signInExpirySeconds,
     Slug? slug,
     String? publishStatus,
     String? publishMessage,
@@ -381,6 +397,7 @@ final class GithubProject {
     updatedAt: updatedAt ?? _updatedAt,
     name: name ?? _name,
     activeDeployment: activeDeployment ?? this.activeDeployment,
+    privacyRevision: privacyRevision ?? this.privacyRevision,
     lastPublished: lastPublished ?? this.lastPublished,
     lastPublishedUid: lastPublishedUid ?? this.lastPublishedUid,
     loginPortalUid: loginPortalUid ?? _loginPortalUid,
@@ -393,6 +410,7 @@ final class GithubProject {
     analyticsEnabled: analyticsEnabled ?? _analyticsEnabled,
     chatInsightsEnabled: chatInsightsEnabled ?? _chatInsightsEnabled,
     accessGroups: accessGroups ?? this.accessGroups,
+    signInExpirySeconds: signInExpirySeconds ?? this.signInExpirySeconds,
     slug: slug ?? _slug,
     publishStatus: publishStatus ?? _publishStatus,
     publishMessage: publishMessage ?? _publishMessage,
@@ -409,6 +427,7 @@ final class GithubProject {
           _updatedAt == other._updatedAt &&
           _name == other._name &&
           activeDeployment == other.activeDeployment &&
+          privacyRevision == other.privacyRevision &&
           lastPublished == other.lastPublished &&
           lastPublishedUid == other.lastPublishedUid &&
           _loginPortalUid == other._loginPortalUid &&
@@ -421,6 +440,7 @@ final class GithubProject {
           _analyticsEnabled == other._analyticsEnabled &&
           _chatInsightsEnabled == other._chatInsightsEnabled &&
           deepEquals(accessGroups, other.accessGroups) &&
+          signInExpirySeconds == other.signInExpirySeconds &&
           _slug == other._slug &&
           _publishStatus == other._publishStatus &&
           _publishMessage == other._publishMessage &&
@@ -434,6 +454,7 @@ final class GithubProject {
     _updatedAt,
     _name,
     activeDeployment,
+    privacyRevision,
     lastPublished,
     lastPublishedUid,
     _loginPortalUid,
@@ -446,6 +467,7 @@ final class GithubProject {
     _analyticsEnabled,
     _chatInsightsEnabled,
     deepHash(accessGroups),
+    signInExpirySeconds,
     _slug,
     _publishStatus,
     _publishMessage,
@@ -458,6 +480,7 @@ final class GithubProject {
       'GithubProject(uid: $_uid, createdAt: $_createdAt, '
       'updatedAt: $_updatedAt, name: $_name, '
       'activeDeployment: $activeDeployment, '
+      'privacyRevision: $privacyRevision, '
       'lastPublished: $lastPublished, '
       'lastPublishedUid: $lastPublishedUid, '
       'loginPortalUid: $_loginPortalUid, '
@@ -467,7 +490,8 @@ final class GithubProject {
       'isPrivate: $_isPrivate, agentEnabled: $_agentEnabled, '
       'analyticsEnabled: $_analyticsEnabled, '
       'chatInsightsEnabled: $_chatInsightsEnabled, '
-      'accessGroups: $accessGroups, slug: $_slug, '
+      'accessGroups: $accessGroups, '
+      'signInExpirySeconds: $signInExpirySeconds, slug: $_slug, '
       'publishStatus: $_publishStatus, '
       'publishMessage: $_publishMessage, repository: $repository)';
 }

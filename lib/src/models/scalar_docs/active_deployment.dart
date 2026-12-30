@@ -10,6 +10,7 @@ final class ActiveDeployment {
     required String uid,
     required String domain,
     required Timestamp publishedAt,
+    this.searchForAgentsEnabled,
     this.additionalProperties = const {},
   }) : _uid = uid,
        _domain = domain,
@@ -19,6 +20,7 @@ final class ActiveDeployment {
     required String? uid,
     required String? domain,
     required Timestamp? publishedAt,
+    this.searchForAgentsEnabled,
     this.additionalProperties = const {},
   }) : _uid = uid,
        _domain = domain,
@@ -30,10 +32,16 @@ final class ActiveDeployment {
         uid: json['uid'] as String?,
         domain: json['domain'] as String?,
         publishedAt: json['publishedAt'] as int?,
+        searchForAgentsEnabled: json['searchForAgentsEnabled'] as bool?,
         additionalProperties: unknownProperties(json, _properties),
       );
 
-  static const _properties = {'uid', 'domain', 'publishedAt'};
+  static const _properties = {
+    'uid',
+    'domain',
+    'publishedAt',
+    'searchForAgentsEnabled',
+  };
 
   /// Throws [ApiResponseValidationException] when read on a value decoded from
   /// JSON that did not carry it.
@@ -68,6 +76,8 @@ final class ActiveDeployment {
 
   final Timestamp? _publishedAt;
 
+  final bool? searchForAgentsEnabled;
+
   /// Properties this version of the SDK does not model, kept so they are
   /// sent back unchanged.
   final Map<String, Object?> additionalProperties;
@@ -78,18 +88,26 @@ final class ActiveDeployment {
     if (_uid != null) 'uid': _uid,
     if (_domain != null) 'domain': _domain,
     if (_publishedAt != null) 'publishedAt': _publishedAt,
+    if (searchForAgentsEnabled != null)
+      'searchForAgentsEnabled': searchForAgentsEnabled,
   };
 
   /// Returns a copy with the given fields replaced.
+  ///
+  /// A `null` argument keeps the current value, so a nullable field cannot be
+  /// cleared here: construct a new instance to clear one.
   ActiveDeployment copyWith({
     String? uid,
     String? domain,
     Timestamp? publishedAt,
+    bool? searchForAgentsEnabled,
     Map<String, Object?>? additionalProperties,
   }) => ActiveDeployment._unchecked(
     uid: uid ?? _uid,
     domain: domain ?? _domain,
     publishedAt: publishedAt ?? _publishedAt,
+    searchForAgentsEnabled:
+        searchForAgentsEnabled ?? this.searchForAgentsEnabled,
     additionalProperties: additionalProperties ?? this.additionalProperties,
   );
 
@@ -100,14 +118,21 @@ final class ActiveDeployment {
           _uid == other._uid &&
           _domain == other._domain &&
           _publishedAt == other._publishedAt &&
+          searchForAgentsEnabled == other.searchForAgentsEnabled &&
           deepEquals(additionalProperties, other.additionalProperties);
 
   @override
-  int get hashCode =>
-      Object.hash(_uid, _domain, _publishedAt, deepHash(additionalProperties));
+  int get hashCode => Object.hash(
+    _uid,
+    _domain,
+    _publishedAt,
+    searchForAgentsEnabled,
+    deepHash(additionalProperties),
+  );
 
   @override
   String toString() =>
       'ActiveDeployment(uid: $_uid, domain: $_domain, '
-      'publishedAt: $_publishedAt)';
+      'publishedAt: $_publishedAt, '
+      'searchForAgentsEnabled: $searchForAgentsEnabled)';
 }

@@ -2,27 +2,44 @@
 
 import '../../core/exceptions.dart';
 import '../../core/json.dart';
+import '../nanoid.dart';
 
 final class SdkBuildResponse {
   /// Creates [SdkBuildResponse] from its fields.
   const SdkBuildResponse({
+    required Nanoid buildUid,
     required String version,
     this.additionalProperties = const {},
-  }) : _version = version;
+  }) : _buildUid = buildUid,
+       _version = version;
 
   const SdkBuildResponse._unchecked({
+    required Nanoid? buildUid,
     required String? version,
     this.additionalProperties = const {},
-  }) : _version = version;
+  }) : _buildUid = buildUid,
+       _version = version;
 
   /// Decodes [SdkBuildResponse] from JSON.
   factory SdkBuildResponse.fromJson(Map<String, Object?> json) =>
       SdkBuildResponse._unchecked(
+        buildUid: json['buildUid'] as String?,
         version: json['version'] as String?,
         additionalProperties: unknownProperties(json, _properties),
       );
 
-  static const _properties = {'version'};
+  static const _properties = {'buildUid', 'version'};
+
+  /// Throws [ApiResponseValidationException] when read on a value decoded from
+  /// JSON that did not carry it.
+  Nanoid get buildUid =>
+      _buildUid ??
+      (throw ApiResponseValidationException(
+        'SdkBuildResponse.buildUid is not set: the JSON this value was decoded from had no `buildUid`.',
+        body: toJson(),
+      ));
+
+  final Nanoid? _buildUid;
 
   /// Throws [ApiResponseValidationException] when read on a value decoded from
   /// JSON that did not carry it.
@@ -42,14 +59,17 @@ final class SdkBuildResponse {
   /// Encodes this [SdkBuildResponse] as JSON.
   Map<String, Object?> toJson() => {
     ...additionalProperties,
+    if (_buildUid != null) 'buildUid': _buildUid,
     if (_version != null) 'version': _version,
   };
 
   /// Returns a copy with the given fields replaced.
   SdkBuildResponse copyWith({
+    Nanoid? buildUid,
     String? version,
     Map<String, Object?>? additionalProperties,
   }) => SdkBuildResponse._unchecked(
+    buildUid: buildUid ?? _buildUid,
     version: version ?? _version,
     additionalProperties: additionalProperties ?? this.additionalProperties,
   );
@@ -58,12 +78,15 @@ final class SdkBuildResponse {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is SdkBuildResponse &&
+          _buildUid == other._buildUid &&
           _version == other._version &&
           deepEquals(additionalProperties, other.additionalProperties);
 
   @override
-  int get hashCode => Object.hash(_version, deepHash(additionalProperties));
+  int get hashCode =>
+      Object.hash(_buildUid, _version, deepHash(additionalProperties));
 
   @override
-  String toString() => 'SdkBuildResponse(version: $_version)';
+  String toString() =>
+      'SdkBuildResponse(buildUid: $_buildUid, version: $_version)';
 }
