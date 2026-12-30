@@ -135,6 +135,7 @@ final class ScalarDocsResource {
     Nanoid? activeThemeId,
     bool? agentEnabled,
     bool? analyticsEnabled,
+    ScalarDocUpdateProjectParamsPromotion? promotion,
     RequestOptions? requestOptions,
   }) async {
     final response = await withRawResponse.updateProject(
@@ -146,6 +147,7 @@ final class ScalarDocsResource {
       activeThemeId: activeThemeId,
       agentEnabled: agentEnabled,
       analyticsEnabled: analyticsEnabled,
+      promotion: promotion,
       requestOptions: requestOptions,
     );
     return response.data;
@@ -385,6 +387,7 @@ final class ScalarDocsResourceWithRawResponse {
     Nanoid? activeThemeId,
     bool? agentEnabled,
     bool? analyticsEnabled,
+    ScalarDocUpdateProjectParamsPromotion? promotion,
     RequestOptions? requestOptions,
   }) {
     return _client.send(
@@ -399,6 +402,7 @@ final class ScalarDocsResourceWithRawResponse {
           if (activeThemeId != null) 'activeThemeId': activeThemeId,
           if (agentEnabled != null) 'agentEnabled': agentEnabled,
           if (analyticsEnabled != null) 'analyticsEnabled': analyticsEnabled,
+          if (promotion != null) 'promotion': promotion.value,
         }),
         options: requestOptions,
       ),

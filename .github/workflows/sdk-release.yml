@@ -1,11 +1,15 @@
 name: Dart SDK Release
 
 on:
-  # Every release publishes from here: release-please.yml's `publish` job dispatches this
-  # workflow at the released tag, because the registry accepts an OIDC publish only from a
-  # push or workflow_dispatch run at the release tag, not from a release. Dispatch it by hand
-  # at an existing release tag ("Use workflow from" → the tag) to re-run a failed publish.
-  # Never add a workflow_call trigger here — a called workflow runs at its caller's ref.
+  # Every release publishes from here, because the registry accepts an OIDC publish only from a
+  # push or workflow_dispatch run at the release tag, never from a release. The Scalar platform
+  # pushes the release tag with its app, which starts this workflow at the tag (a tag pushed
+  # with GITHUB_TOKEN would start nothing), and the `check` job lets only a release the platform
+  # cut for this release line through. To re-run a failed publish, dispatch this workflow at the
+  # release tag ("Use workflow from" → the tag). Never add a workflow_call trigger here — a
+  # called workflow runs at its caller's ref.
+  push:
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -14,7 +18,79 @@ permissions:
   packages: write
 
 jobs:
+  # Publishes a pushed tag only when it is a release the platform cut for this release line, the
+  # same check release-please.yml makes of a published release: another generator that still
+  # releases from this repository, or a tag pushed by hand, publishes nothing here. A dispatched
+  # run skips it: that is a re-publish someone started by hand, at a tag they chose.
+  check:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_BRANCH: main
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          # The tag and the committed version are printed in workflow commands, so only a value
+          # made of tag or version characters is shown as-is. Anyone can name a tag.
+          shown_tag=$RELEASE_TAG
+          [[ "$shown_tag" =~ ^[0-9A-Za-z._+/-]+$ ]] || shown_tag="the release tag"
+          # A pushed tag carries no release notes, so they are read from its GitHub Release. The
+          # platform creates the tag and the release in one call, so the release is normally there
+          # already; the retries cover a slow read. A tag still without a release after them was
+          # not cut by the platform. Any other error fails the run rather than skip a real release.
+          RELEASE_BODY=""
+          release_found=false
+          error_file=$(mktemp)
+          for attempt in 1 2 3 4 5 6; do
+            if RELEASE_BODY=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" --jq .body 2>"$error_file"); then
+              release_found=true
+              break
+            fi
+            if [ "$attempt" -lt 6 ]; then sleep 10; fi
+          done
+          if [ "$release_found" != true ]; then
+            if grep -q 'HTTP 404' "$error_file"; then
+              echo "::notice::$shown_tag has no GitHub Release, so it was not cut by the Scalar platform; nothing to publish."
+              exit 0
+            fi
+            cat "$error_file" >&2
+            echo "::error::Could not read the GitHub Release of $shown_tag (gh's error is above). Re-run this workflow, or run it from the Actions tab at the tag."
+            exit 1
+          fi
+          case "$RELEASE_BODY" in
+            *'<!-- scalar-release -->'*) ;;
+            *)
+              echo "::notice::$shown_tag was not cut by the Scalar platform; nothing to publish."
+              exit 0
+              ;;
+          esac
+          version=$(jq -r '."."' .release-please-manifest.json)
+          if [ "$RELEASE_TAG" != "v$version" ]; then
+            shown_version="v$version"
+            [[ "$version" =~ ^[0-9A-Za-z.+-]+$ ]] || shown_version="an unreadable version"
+            echo "::notice::$shown_tag does not match the version this commit records ($shown_version); nothing to publish."
+            exit 0
+          fi
+          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$RELEASE_BRANCH...$GITHUB_SHA" --jq .status)
+          if [ "$status" != "identical" ] && [ "$status" != "behind" ]; then
+            echo "::notice::$shown_tag is not a commit on $RELEASE_BRANCH; nothing to publish."
+            exit 0
+          fi
+          echo "tag_name=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+
   release:
+    needs: check
+    if: ${{ !cancelled() && !failure() && (github.event_name == 'workflow_dispatch' || needs.check.outputs.tag_name != '') }}
     runs-on: ubuntu-latest
     env:
       VERSIONING_POLICY: manual

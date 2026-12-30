@@ -151,6 +151,7 @@ void main() {
         activeThemeId: 'TakgbKJ5m9gl0JDMbcJqL',
         agentEnabled: true,
         analyticsEnabled: true,
+        promotion: ScalarDocUpdateProjectParamsPromotion.manual,
       );
     },
   );

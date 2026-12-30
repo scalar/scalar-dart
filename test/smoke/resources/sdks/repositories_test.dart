@@ -19,7 +19,6 @@ void main() {
         'UakgbKJ5m9gl0JDMbcJqL',
         language: SdkRepositoryLinkParamsLanguage.typescript,
         repositoryId: 123456789,
-        baseBranch: 'main',
       );
     },
   );

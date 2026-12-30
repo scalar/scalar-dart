@@ -105,3 +105,17 @@ final class ScalarDocUpdateProjectParamsLoginPortalUidUnknown
   String toString() =>
       'ScalarDocUpdateProjectParamsLoginPortalUid.unknown($json)';
 }
+
+/// A value the API adds after this version of the SDK still decodes, with
+/// [isKnown] `false`, so give a `switch` over it a default case.
+extension type const ScalarDocUpdateProjectParamsPromotion(String value) {
+  static const automatic = ScalarDocUpdateProjectParamsPromotion('automatic');
+
+  static const manual = ScalarDocUpdateProjectParamsPromotion('manual');
+
+  /// Every value this version of the SDK knows about.
+  static const values = [automatic, manual];
+
+  /// Whether this is one of [values].
+  bool get isKnown => values.contains(this);
+}
