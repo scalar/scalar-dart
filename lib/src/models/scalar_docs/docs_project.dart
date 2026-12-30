@@ -20,6 +20,7 @@ final class DocsProject {
     required bool analyticsEnabled,
     required this.lastPublished,
     required String publishStatus,
+    this.promotion,
     this.additionalProperties = const {},
   }) : _uid = uid,
        _name = name,
@@ -43,6 +44,7 @@ final class DocsProject {
     required bool? analyticsEnabled,
     required this.lastPublished,
     required String? publishStatus,
+    this.promotion,
     this.additionalProperties = const {},
   }) : _uid = uid,
        _name = name,
@@ -68,6 +70,9 @@ final class DocsProject {
         analyticsEnabled: json['analyticsEnabled'] as bool?,
         lastPublished: json['lastPublished'] as int?,
         publishStatus: json['publishStatus'] as String?,
+        promotion: json['promotion'] == null
+            ? null
+            : DocsProjectPromotion(json['promotion'] as String),
         additionalProperties: unknownProperties(json, _properties),
       );
 
@@ -83,6 +88,7 @@ final class DocsProject {
     'analyticsEnabled',
     'lastPublished',
     'publishStatus',
+    'promotion',
   };
 
   /// Throws [ApiResponseValidationException] when read on a value decoded from
@@ -188,6 +194,9 @@ final class DocsProject {
 
   final String? _publishStatus;
 
+  /// When a build a dependency caused goes live: the project's own setting, else the team's policy for production. `manual` holds it until `rollbackDocsPublish` sets it live.
+  final DocsProjectPromotion? promotion;
+
   /// Properties this version of the SDK does not model, kept so they are
   /// sent back unchanged.
   final Map<String, Object?> additionalProperties;
@@ -206,6 +215,7 @@ final class DocsProject {
     if (_analyticsEnabled != null) 'analyticsEnabled': _analyticsEnabled,
     'lastPublished': lastPublished,
     if (_publishStatus != null) 'publishStatus': _publishStatus,
+    if (promotion case final value?) 'promotion': value.value,
   };
 
   /// Returns a copy with the given fields replaced.
@@ -224,6 +234,7 @@ final class DocsProject {
     bool? analyticsEnabled,
     Timestamp? lastPublished,
     String? publishStatus,
+    DocsProjectPromotion? promotion,
     Map<String, Object?>? additionalProperties,
   }) => DocsProject._unchecked(
     uid: uid ?? _uid,
@@ -237,6 +248,7 @@ final class DocsProject {
     analyticsEnabled: analyticsEnabled ?? _analyticsEnabled,
     lastPublished: lastPublished ?? this.lastPublished,
     publishStatus: publishStatus ?? _publishStatus,
+    promotion: promotion ?? this.promotion,
     additionalProperties: additionalProperties ?? this.additionalProperties,
   );
 
@@ -255,6 +267,7 @@ final class DocsProject {
           _analyticsEnabled == other._analyticsEnabled &&
           lastPublished == other.lastPublished &&
           _publishStatus == other._publishStatus &&
+          promotion == other.promotion &&
           deepEquals(additionalProperties, other.additionalProperties);
 
   @override
@@ -270,6 +283,7 @@ final class DocsProject {
     _analyticsEnabled,
     lastPublished,
     _publishStatus,
+    promotion,
     deepHash(additionalProperties),
   );
 
@@ -282,5 +296,19 @@ final class DocsProject {
       'agentEnabled: $_agentEnabled, '
       'analyticsEnabled: $_analyticsEnabled, '
       'lastPublished: $lastPublished, '
-      'publishStatus: $_publishStatus)';
+      'publishStatus: $_publishStatus, promotion: $promotion)';
+}
+
+/// A value the API adds after this version of the SDK still decodes, with
+/// [isKnown] `false`, so give a `switch` over it a default case.
+extension type const DocsProjectPromotion(String value) {
+  static const automatic = DocsProjectPromotion('automatic');
+
+  static const manual = DocsProjectPromotion('manual');
+
+  /// Every value this version of the SDK knows about.
+  static const values = [automatic, manual];
+
+  /// Whether this is one of [values].
+  bool get isKnown => values.contains(this);
 }

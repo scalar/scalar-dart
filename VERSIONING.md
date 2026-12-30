@@ -25,8 +25,8 @@ Release PRs are opened by the Scalar platform from `scalar-next` against the def
 branch — so the PR diff shows the full pending release — and are versioned from
 [Conventional Commits](https://www.conventionalcommits.org). When a release PR merges, the
 Scalar platform creates the release tag and GitHub Release with the Scalar GitHub app and
-merges the version bump and changelog back into `scalar-next`; publishing that GitHub
-Release starts the release workflow, which publishes it. Pre-1.0, breaking changes bump the
+merges the version bump and changelog back into `scalar-next`; pushing that tag starts
+`sdk-release.yml`, which publishes the release. Pre-1.0, breaking changes bump the
 minor version.
 
 ### Choosing an exact version
@@ -95,15 +95,14 @@ different fixes:
 - No Actions settings changes are required: the generated workflows declare their own
   permissions and never create pull requests.
 - This package publishes to pub.dev through OIDC, which pub.dev accepts only from a run whose
-  ref is the release tag, and from a `workflow_dispatch` or `push` run, never a `release` one.
-  Each release therefore has the `publish` job of **`release-please.yml`** dispatch
-  **`sdk-release.yml`** at the release tag, and that run publishes. pub.dev enables automated publishing only on a package that already exists, so
-  publish the first version by hand with `dart pub publish`. Then, on the package's pub.dev
-  Admin tab, enable publishing from GitHub Actions for this repository with the tag pattern
-  `v{{version}}`, and tick **Enable publishing from `workflow_dispatch` events**. GitHub
-  dispatches only workflows on the repository's default branch, so when releases are cut on
-  another branch, `sdk-release.yml` has to be on the default branch as well.
-  To re-run a failed publish, run `sdk-release.yml` from the Actions tab at the release tag. If
+  ref is the release tag, and from a `push` or `workflow_dispatch` run, never a `release` one.
+  Each release therefore publishes from **`sdk-release.yml`**, which runs when the Scalar
+  platform pushes the release tag. pub.dev enables automated publishing only on a package that
+  already exists, so publish the first version by hand with `dart pub publish`. Then, on the
+  package's pub.dev Admin tab, enable publishing from GitHub Actions for this repository with
+  the tag pattern `v{{version}}`, and keep **Enable publishing from `push` events** ticked.
+  To re-run a failed publish, run `sdk-release.yml` from the Actions tab at the release tag,
+  which also needs **Enable publishing from `workflow_dispatch` events** ticked. If
   the release is configured with a deployment environment, require that environment on pub.dev
   too. The publish runs at the release tag, not at a branch, so the environment has to admit
   `v*` tags: "Protected branches only" never does, so choose "Selected branches and tags" and

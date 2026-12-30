@@ -20,12 +20,12 @@ final class RepositoriesResource {
   /// including the status code and headers, instead of just the body.
   final RepositoriesResourceWithRawResponse withRawResponse;
 
-  /// Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under automatic promotion; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
+  /// Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under an automatic policy; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
   Future<SdkRepositoryLinkResponse?> link(
     Nanoid uid, {
     required SdkRepositoryLinkParamsLanguage language,
     required int repositoryId,
-    required String baseBranch,
+    String? baseBranch,
     SdkRepositoryLinkParamsPromotion? promotion,
     String? prereleaseType,
     RequestOptions? requestOptions,
@@ -102,7 +102,7 @@ final class RepositoriesResourceWithRawResponse {
     Nanoid uid, {
     required SdkRepositoryLinkParamsLanguage language,
     required int repositoryId,
-    required String baseBranch,
+    String? baseBranch,
     SdkRepositoryLinkParamsPromotion? promotion,
     String? prereleaseType,
     RequestOptions? requestOptions,
@@ -114,7 +114,7 @@ final class RepositoriesResourceWithRawResponse {
         body: JsonBody({
           'language': language.value,
           'repositoryId': repositoryId,
-          'baseBranch': baseBranch,
+          if (baseBranch != null) 'baseBranch': baseBranch,
           if (promotion != null) 'promotion': promotion.value,
           if (prereleaseType != null) 'prereleaseType': prereleaseType,
         }),
